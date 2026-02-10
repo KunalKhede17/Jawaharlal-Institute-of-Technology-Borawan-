@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management - JIT Borawan</title>
+    <link rel="stylesheet" href="jit-attendance.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>JIT Borawan</h1>
+                <p>Attendance Portal</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="jit-college.html">Home</a></li>
+                <li><a href="jit-college.html#about">About</a></li>
+                <li><a href="jit-college.html#courses">Courses</a></li>
+                <li><a href="jit-registration.html">Registration</a></li>
+                <li><a href="jit-attendance.html" class="active">Attendance</a></li>
+            </ul>
+            <div class="user-profile">
+                <span id="userName">Faculty Portal</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="attendance-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-view="overview">
+                    <span class="icon">📊</span>
+                    <span>Overview</span>
+                </li>
+                <li class="menu-item" data-view="mark-attendance">
+                    <span class="icon">✓</span>
+                    <span>Mark Attendance</span>
+                </li>
+                <li class="menu-item" data-view="view-attendance">
+                    <span class="icon">👁️</span>
+                    <span>View Records</span>
+                </li>
+                <li class="menu-item" data-view="reports">
+                    <span class="icon">📈</span>
+                    <span>Reports</span>
+                </li>
+                <li class="menu-item" data-view="students">
+                    <span class="icon">👥</span>
+                    <span>Students</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="date-display">
+                    <span class="icon">📅</span>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="section-header">
+                    <h1>Attendance Overview</h1>
+                    <p>Real-time attendance statistics and insights</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">👥</div>
+                        <div class="stat-details">
+                            <h3>Total Students</h3>
+                            <p class="stat-value" id="totalStudents">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">✓</div>
+                        <div class="stat-details">
+                            <h3>Present Today</h3>
+                            <p class="stat-value" id="presentToday">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">✗</div>
+                        <div class="stat-details">
+                            <h3>Absent Today</h3>
+                            <p class="stat-value" id="absentToday">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">%</div>
+                        <div class="stat-details">
+                            <h3>Avg Attendance</h3>
+                            <p class="stat-value" id="avgAttendance">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Weekly Attendance Trend</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Department-wise Distribution</h3>
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mark Attendance Section -->
+            <section id="mark-attendance" class="content-section">
+                <div class="section-header">
+                    <h1>Mark Attendance</h1>
+                    <p>Record student attendance for today</p>
+                </div>
+
+                <div class="attendance-controls">
+                    <div class="control-group">
+                        <label for="classSelect">Select Class:</label>
+                        <select id="classSelect">
+                            <option value="">Choose a class</option>
+                            <option value="btech-cse-1">B.Tech CSE - Year 1</option>
+                            <option value="btech-cse-2">B.Tech CSE - Year 2</option>
+                            <option value="btech-cse-3">B.Tech CSE - Year 3</option>
+                            <option value="btech-cse-4">B.Tech CSE - Year 4</option>
+                            <option value="btech-ee-1">B.Tech EE - Year 1</option>
+                            <option value="btech-me-1">B.Tech ME - Year 1</option>
+                            <option value="btech-ce-1">B.Tech CE - Year 1</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="subjectSelect">Select Subject:</label>
+                        <select id="subjectSelect">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="dateSelect">Date:</label>
+                        <input type="date" id="dateSelect">
+                    </div>
+
+                    <button class="btn btn-primary" id="loadStudentsBtn">Load Students</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn-success" id="markAllPresentBtn">Mark All Present</button>
+                    <button class="btn btn-warning" id="markAllAbsentBtn">Mark All Absent</button>
+                    <button class="btn btn-info" id="resetBtn">Reset</button>
+                </div>
+
+                <div class="students-list" id="studentsList">
+                    <!-- Students will be populated here -->
+                </div>
+
+                <div class="submit-section">
+                    <button class="btn btn-submit" id="submitAttendanceBtn">Submit Attendance</button>
+                </div>
+            </section>
+
+            <!-- View Attendance Section -->
+            <section id="view-attendance" class="content-section">
+                <div class="section-header">
+                    <h1>View Attendance Records</h1>
+                    <p>Search and filter attendance history</p>
+                </div>
+
+                <div class="filter-controls">
+                    <input type="text" id="searchStudent" placeholder="Search by name or roll number...">
+                    
+                    <select id="filterClass">
+                        <option value="">All Classes</option>
+                        <option value="btech-cse-1">B.Tech CSE - Year 1</option>
+                        <option value="btech-cse-2">B.Tech CSE - Year 2</option>
+                        <option value="btech-cse-3">B.Tech CSE - Year 3</option>
+                        <option value="btech-cse-4">B.Tech CSE - Year 4</option>
+                    </select>
+
+                    <input type="date" id="filterDateFrom" placeholder="From Date">
+                    <input type="date" id="filterDateTo" placeholder="To Date">
+                    
+                    <button class="btn btn-primary" id="applyFilterBtn">Apply Filter</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Attendance %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Records will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="section-header">
+                    <h1>Attendance Reports</h1>
+                    <p>Generate and download detailed reports</p>
+                </div>
+
+                <div class="report-cards">
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <h3>Monthly Report</h3>
+                        <p>Generate monthly attendance summary</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <h3>Semester Report</h3>
+                        <p>Complete semester attendance analysis</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">👤</div>
+                        <h3>Student-wise Report</h3>
+                        <p>Individual student attendance record</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📚</div>
+                        <h3>Subject-wise Report</h3>
+                        <p>Attendance by subject</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="defaulters-section">
+                    <h3>Students Below 75% Attendance</h3>
+                    <div class="defaulters-list" id="defaultersList">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="content-section">
+                <div class="section-header">
+                    <h1>Student Management</h1>
+                    <p>View and manage student information</p>
+                </div>
+
+                <div class="students-grid" id="studentsGrid">
+                    <!-- Student cards will be populated here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="jit-attendance.js"></script>
+</body>
+</html>

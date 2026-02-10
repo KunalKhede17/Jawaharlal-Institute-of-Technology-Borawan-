@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - JIT Borawan</title>
+    <link rel="stylesheet" href="jit-registration.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>JIT Borawan</h1>
+                <p>Student Registration</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="jit-college.html">Home</a></li>
+                <li><a href="jit-college.html#about">About</a></li>
+                <li><a href="jit-college.html#courses">Courses</a></li>
+                <li><a href="jit-registration.html" class="active">Registration</a></li>
+                <li><a href="jit-attendance.html">Attendance</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Container -->
+    <div class="registration-container">
+        <div class="registration-bg">
+            <div class="floating-shapes">
+                <div class="shape shape1"></div>
+                <div class="shape shape2"></div>
+                <div class="shape shape3"></div>
+                <div class="shape shape4"></div>
+            </div>
+        </div>
+
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>Student Registration Form</h1>
+                <p>Join Jawaharlal Institute of Technology, Borawan</p>
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span>Personal</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span>Academic</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span>Documents</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <span>Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="registrationForm" class="registration-form">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" data-step="1">
+                    <h2>Personal Information</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Full Address <span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="state">State <span class="required">*</span></label>
+                            <input type="text" id="state" name="state" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pincode">Pincode <span class="required">*</span></label>
+                            <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Academic Information -->
+                <div class="form-step" data-step="2">
+                    <h2>Academic Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="program">Select Program <span class="required">*</span></label>
+                        <select id="program" name="program" required>
+                            <option value="">Choose a Program</option>
+                            <option value="cse">B.Tech - Computer Science Engineering</option>
+                            <option value="ee">B.Tech - Electrical Engineering</option>
+                            <option value="me">B.Tech - Mechanical Engineering</option>
+                            <option value="ce">B.Tech - Civil Engineering</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenthSchool">10th School Name <span class="required">*</span></label>
+                            <input type="text" id="tenthSchool" name="tenthSchool" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tenthPercentage">10th Percentage <span class="required">*</span></label>
+                            <input type="number" id="tenthPercentage" name="tenthPercentage" min="0" max="100" step="0.01" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tenthYear">10th Year <span class="required">*</span></label>
+                            <input type="number" id="tenthYear" name="tenthYear" min="2000" max="2025" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="twelfthSchool">12th School Name <span class="required">*</span></label>
+                            <input type="text" id="twelfthSchool" name="twelfthSchool" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="twelfthPercentage">12th Percentage <span class="required">*</span></label>
+                            <input type="number" id="twelfthPercentage" name="twelfthPercentage" min="0" max="100" step="0.01" required>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="twelfthYear">12th Year <span class="required">*</span></label>
+                            <input type="number" id="twelfthYear" name="twelfthYear" min="2000" max="2025" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jeeScore">JEE Score</label>
+                            <input type="number" id="jeeScore" name="jeeScore" min="0" max="360">
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rank">JEE Rank</label>
+                            <input type="number" id="rank" name="rank" min="1">
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Document Upload -->
+                <div class="form-step" data-step="3">
+                    <h2>Document Upload</h2>
+                    
+                    <div class="upload-section">
+                        <div class="upload-card">
+                            <div class="upload-icon">📄</div>
+                            <h3>Passport Size Photo</h3>
+                            <input type="file" id="photo" name="photo" accept="image/*" required>
+                            <label for="photo" class="upload-btn">Choose File</label>
+                            <span class="file-name"></span>
+                        </div>
+
+                        <div class="upload-card">
+                            <div class="upload-icon">📋</div>
+                            <h3>10th Marksheet</h3>
+                            <input type="file" id="tenthMarksheet" name="tenthMarksheet" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <label for="tenthMarksheet" class="upload-btn">Choose File</label>
+                            <span class="file-name"></span>
+                        </div>
+
+                        <div class="upload-card">
+                            <div class="upload-icon">📋</div>
+                            <h3>12th Marksheet</h3>
+                            <input type="file" id="twelfthMarksheet" name="twelfthMarksheet" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <label for="twelfthMarksheet" class="upload-btn">Choose File</label>
+                            <span class="file-name"></span>
+                        </div>
+
+                        <div class="upload-card">
+                            <div class="upload-icon">🆔</div>
+                            <h3>Aadhar Card</h3>
+                            <input type="file" id="aadhar" name="aadhar" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <label for="aadhar" class="upload-btn">Choose File</label>
+                            <span class="file-name"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review and Submit -->
+                <div class="form-step" data-step="4">
+                    <h2>Review Your Information</h2>
+                    
+                    <div class="review-section" id="reviewSection">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="termsAccept" required>
+                            <span>I accept the terms and conditions and declare that all information provided is true and accurate.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="checkmark">✓</div>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p>Your application has been submitted successfully.</p>
+            <p>Application ID: <strong id="applicationId"></strong></p>
+            <p>We will contact you shortly via email.</p>
+            <button class="btn btn-primary" onclick="window.location.href='jit-college.html'">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="jit-registration.js"></script>
+</body>
+</html>
